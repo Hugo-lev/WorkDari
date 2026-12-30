@@ -1,11 +1,16 @@
 import {
   BadRequestException,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
-import { LoginInput, SignupInput } from "../../libs/dto/member/member.input";
+import {
+  LoginInput,
+  MemberUpdate,
+  SignupInput,
+} from "../../libs/dto/member/member.input";
 import { Member } from "../../libs/dto/member/member";
 import { MemberStatus } from "../../libs/enums/member.enum";
 import { AuthService } from "../auth/auth.service";
@@ -50,6 +55,33 @@ export class MemberService {
     if (member.memberStatus !== MemberStatus.ACTIVE)
       throw new UnauthorizedException("Akkaunt bloklangan");
     return this.withToken(member);
+  }
+
+  public async updateMember(
+    memberId: string,
+    input: MemberUpdate,
+  ): Promise<Member> {
+    const result = await this.memberModel
+      .findByIdAndUpdate(memberId, input, { new: true })
+      .lean<Member>();
+    if (!result) throw new NotFoundException("Foydalanuvchi topilmadi");
+    return result;
+  }
+
+  // ADMIN: foydalanuvchini bloklash yoki qayta ochish (adminni bloklab bo'lmaydi)
+  public async setMemberStatus(
+    memberId: string,
+    memberStatus: MemberStatus,
+  ): Promise<Member> {
+    const result = await this.memberModel
+      .findOneAndUpdate(
+        { _id: memberId, memberType: { $ne: "ADMIN" } },
+        { memberStatus },
+        { new: true },
+      )
+      .lean<Member>();
+    if (!result) throw new NotFoundException("Foydalanuvchi topilmadi");
+    return result;
   }
 
   private async withToken(member: any): Promise<Member> {
