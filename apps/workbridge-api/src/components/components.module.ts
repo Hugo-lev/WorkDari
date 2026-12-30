@@ -5,6 +5,9 @@ import { CompanyModule } from "./company/company.module";
 import { JobModule } from "./job/job.module";
 import { ResumeModule } from "./resume/resume.module";
 import { ApplicationModule } from "./application/application.module";
+import { LikeModule } from "./like/like.module";
+import { ViewModule } from "./view/view.module";
+import { FollowModule } from "./follow/follow.module";
 
 // Barcha bo'limlar shu yerda yig'iladi
 @Module({
@@ -15,6 +18,9 @@ import { ApplicationModule } from "./application/application.module";
     JobModule,
     ResumeModule,
     ApplicationModule,
+    LikeModule,
+    ViewModule,
+    FollowModule,
   ],
 })
 export class ComponentsModule {}

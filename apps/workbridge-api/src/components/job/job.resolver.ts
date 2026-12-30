@@ -41,4 +41,22 @@ export class JobResolver {
   public getJobs(@Args("input") input: JobSearch): Promise<Jobs> {
     return this.jobService.getJobs(input);
   }
+
+  @UseGuards(AuthGuard)
+  @Mutation(() => Job)
+  public viewJob(
+    @AuthMember("_id") memberId: string,
+    @Args("jobId", ParseIdPipe) jobId: string,
+  ): Promise<Job> {
+    return this.jobService.viewJob(memberId, jobId);
+  }
+
+  @UseGuards(AuthGuard)
+  @Mutation(() => Job)
+  public likeJob(
+    @AuthMember("_id") memberId: string,
+    @Args("jobId", ParseIdPipe) jobId: string,
+  ): Promise<Job> {
+    return this.jobService.likeJob(memberId, jobId);
+  }
 }
