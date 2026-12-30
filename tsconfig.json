@@ -3,10 +3,12 @@
     "module": "commonjs",
     "target": "ES2021",
     "outDir": "./dist",
+    "rootDir": "./",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "esModuleInterop": true,
     "strictNullChecks": true,
+    "strictPropertyInitialization": false,
     "skipLibCheck": true,
     "sourceMap": true
   }
