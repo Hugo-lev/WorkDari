@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 import ApplicationSchema from "../../schemas/Application.model";
-import JobSchema from "../../schemas/job.model";
+import JobSchema from "../../schemas/Job.model";
 import ResumeSchema from "../../schemas/Resume.model";
 import { ApplicationResolver } from "./application.resolver";
 import { ApplicationService } from "./application.service";

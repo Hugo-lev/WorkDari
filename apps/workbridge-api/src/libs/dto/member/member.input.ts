@@ -14,31 +14,31 @@ import { MemberType } from "../../enums/member.enum";
 export class SignupInput {
   @IsEmail()
   @Field(() => String)
-  memberEmail: string;
+  memberEmail!: string;
 
   @Length(8, 64)
   @Field(() => String)
-  memberPassword: string;
+  memberPassword!: string;
 
   @Length(2, 50)
   @Field(() => String)
-  memberFullName: string;
+  memberFullName!: string;
 
   // Hech kim o'zini ADMIN qilib ro'yxatdan o'tkaza olmaydi
   @IsIn([MemberType.SEEKER, MemberType.EMPLOYER])
   @Field(() => MemberType)
-  memberType: MemberType;
+  memberType!: MemberType;
 }
 
 @InputType()
 export class LoginInput {
   @IsEmail()
   @Field(() => String)
-  memberEmail: string;
+  memberEmail!: string;
 
   @IsNotEmpty()
   @Field(() => String)
-  memberPassword: string;
+  memberPassword!: string;
 }
 
 // Profilni yangilash: hamma maydon ixtiyoriy

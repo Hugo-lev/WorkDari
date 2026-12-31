@@ -1,24 +1,25 @@
-import { Field, ID, ObjectType } from "@nestjs/graphql";
-import { MemberStatus, MemberType } from "../../enums/member.enum";
+import { Field, ID, ObjectType } from '@nestjs/graphql';
+import { MemberStatus, MemberType } from '../../enums/member.enum';
 
 // Frontendga qaytadigan foydalanuvchi (parol yo'q!)
 @ObjectType()
 export class Member {
   @Field(() => ID)
-  _id: string;
+  _id!: string;
 
   @Field(() => String)
-  memberEmail: string;
+  memberEmail!: string;
 
   @Field(() => String)
-  memberFullName: string;
+  memberFullName!: string;
 
   @Field(() => MemberType)
-  memberType: MemberType;
+  memberType!: MemberType;
 
   @Field(() => MemberStatus)
-  memberStatus: MemberStatus;
+  memberStatus!: MemberStatus;
 
+  // "?" bor maydonlarga "!" kerak emas: ular bo'sh bo'lishi mumkin
   @Field(() => String, { nullable: true })
   memberPhone?: string;
 
@@ -26,7 +27,7 @@ export class Member {
   memberImage?: string;
 
   @Field(() => Date)
-  createdAt: Date;
+  createdAt!: Date;
 
   // faqat signup va login javobida bo'ladi
   @Field(() => String, { nullable: true })

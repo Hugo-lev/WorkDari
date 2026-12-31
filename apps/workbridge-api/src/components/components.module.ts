@@ -8,6 +8,9 @@ import { ApplicationModule } from "./application/application.module";
 import { LikeModule } from "./like/like.module";
 import { ViewModule } from "./view/view.module";
 import { FollowModule } from "./follow/follow.module";
+import { BoardArticleModule } from "./board-article/board-article.module";
+import { CommentModule } from "./comment/comment.module";
+import { NoticeModule } from "./notice/notice.module";
 
 // Barcha bo'limlar shu yerda yig'iladi
 @Module({
@@ -21,6 +24,9 @@ import { FollowModule } from "./follow/follow.module";
     LikeModule,
     ViewModule,
     FollowModule,
+    BoardArticleModule,
+    CommentModule,
+    NoticeModule,
   ],
 })
 export class ComponentsModule {}

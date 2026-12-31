@@ -5,12 +5,11 @@
   "description": "WorkBridge API service",
   "license": "UNLICENSED",
   "scripts": {
-    "build": "nest build",
+    "build": "nest build workbridge-api",
     "start": "nest start",
-    "start:dev": "nest start --watch",
+    "start:dev": "nest start workbridge-api --watch",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main.js",
-    "typecheck": "tsc --noEmit -p apps/workbridge-api/src/tsconfig.app.json"
+    "start:prod": "node dist/apps/workbridge-api/main"
   },
   "dependencies": {
     "@apollo/server": "^4.13.0",
